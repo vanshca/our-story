@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I'm Sorry ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,#ff4e8a,#ff7eb3);
+color:white;
+text-align:center;
+overflow:hidden;
+}
+
+.screen{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:25px;
+}
+
+h1{
+font-family:'Pacifico',cursive;
+font-size:42px;
+}
+
+h2{
+max-width:700px;
+}
+
+button{
+padding:12px 28px;
+font-size:18px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+margin:10px;
+transition:.3s;
+}
+
+.primary{
+background:white;
+color:#ff4e8a;
+}
+
+.primary:hover{
+transform:scale(1.1);
+}
+
+.no-btn{
+background:white;
+color:#ff4e8a;
+position:absolute;
+}
+
+.hidden{
+display:none;
+}
+
+.heart{
+position:absolute;
+font-size:22px;
+animation:floatUp 5s linear infinite;
+}
+
+@keyframes floatUp{
+0%{transform:translateY(100vh);}
+100%{transform:translateY(-10vh);}
+}
+
+.loader{
+border:5px solid white;
+border-top:5px solid pink;
+border-radius:50%;
+width:50px;
+height:50px;
+animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+0%{transform:rotate(0);}
+100%{transform:rotate(360deg);}
+}
+
+.gallery{
+display:flex;
+gap:15px;
+margin-top:20px;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.gallery img{
+width:120px;
+height:120px;
+object-fit:cover;
+border-radius:15px;
+border:3px solid white;
+}
+
+.meter{
+width:300px;
+height:20px;
+background:white;
+border-radius:20px;
+overflow:hidden;
+margin-top:20px;
+}
+
+.meter-fill{
+height:100%;
+width:0%;
+background:#ff4e8a;
+}
+
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_8f5f20c66a.mp3">
+</audio>
+
+
+<!-- SCREEN 1 -->
+
+<div class="screen" id="screen1">
+
+<h1>Hey ❤️</h1>
+
+<h2>I made something for you...</h2>
+
+<button class="primary" onclick="nextScreen(1,2)">
+Start
+</button>
+
+</div>
+
+
+<!-- SCREEN 2 -->
+
+<div class="screen hidden" id="screen2">
+
+<h1>Your Name 💕</h1>
+
+<input id="nameInput" placeholder="Enter your name" style="padding:10px;border-radius:20px;border:none;text-align:center;">
+
+<br><br>
+
+<button class="primary" onclick="startLoading()">
+Continue
+</button>
+
+</div>
+
+
+<!-- SCREEN 3 -->
+
+<div class="screen hidden" id="screen3">
+
+<div class="loader"></div>
+
+<h2>Preparing something from my heart...</h2>
+
+</div>
+
+
+<!-- SCREEN 4 STORY -->
+
+<div class="screen hidden" id="screen4">
+
+<h1 id="personalMsg"></h1>
+
+<h2 id="storyText"></h2>
+
+<button class="primary" onclick="nextScreen(4,5)">
+Continue
+</button>
+
+</div>
+
+
+<!-- SCREEN 5 QUESTION -->
+
+<div class="screen hidden" id="screen5">
+
+<h1>One Question 🥺</h1>
+
+<h2>
+I know today I didn't respond the way I should have when you asked about the Women's Day gift.
+</h2>
+
+<h2>
+Maybe it made you feel like I don't understand you. But honestly I'm still learning you.
+</h2>
+
+<h2>Will you forgive me today? ❤️</h2>
+
+<button class="primary" onclick="yesClicked()">Yes ❤️</button>
+
+<button id="noBtn" class="no-btn">No 😢</button>
+
+</div>
+
+
+<!-- SCREEN 6 LOVE METER -->
+
+<div class="screen hidden" id="screen6">
+
+<h1>Measuring My Love ❤️</h1>
+
+<h2 id="meterText">0 / 3000</h2>
+
+<div class="meter">
+<div class="meter-fill" id="meterBar"></div>
+</div>
+
+</div>
+
+
+<!-- SCREEN 7 FINAL -->
+
+<div class="screen hidden" id="screen7">
+
+<h1 id="finalLove"></h1>
+
+</div>
+
+
+
+<script>
+
+function nextScreen(current,next){
+document.getElementById("screen"+current).classList.add("hidden");
+document.getElementById("screen"+next).classList.remove("hidden");
+}
+
+function startLoading(){
+
+const name=document.getElementById("nameInput").value || "My Love";
+
+nextScreen(2,3);
+
+setTimeout(()=>{
+
+document.getElementById("personalMsg").innerText=
+name + ", I want to say something from my heart...";
+
+nextScreen(3,4);
+
+typeStory();
+
+createHearts();
+
+},2000);
+
+}
+
+function typeStory(){
+
+const text="Today when you asked about the Women's Day gift, I answered in a way that hurt you. That was never my intention. I was just confused and overthinking things. But after our conversation I realised something — it was never about the gift, it was about effort and feelings. I'm really sorry if I made you feel like I don't understand you.";
+
+let i=0;
+
+function typing(){
+
+if(i<text.length){
+
+document.getElementById("storyText").innerHTML+=text.charAt(i);
+
+i++;
+
+setTimeout(typing,35);
+
+}
+
+}
+
+typing();
+
+}
+
+function yesClicked(){
+
+nextScreen(5,6);
+
+startLoveMeter();
+
+}
+
+function startLoveMeter(){
+
+let value=0;
+
+const text=document.getElementById("meterText");
+
+const bar=document.getElementById("meterBar");
+
+const interval=setInterval(()=>{
+
+value+=30;
+
+if(value>=3000){
+
+value=3000;
+
+clearInterval(interval);
+
+setTimeout(showFinalLove,1000);
+
+}
+
+text.innerText=value+" / 3000";
+
+bar.style.width=(value/3000)*100+"%";
+
+},40);
+
+}
+
+function showFinalLove(){
+
+const name=document.getElementById("nameInput").value || "My Love";
+
+document.getElementById("finalLove").innerText=
+name + ", you just forgave Vansh ❤️\n\nI LOVE YOU 3000 KAMALLUUUUUU ❤️";
+
+nextScreen(6,7);
+
+heartExplosion();
+
+}
+
+const noBtn=document.getElementById("noBtn");
+
+let noCount=0;
+
+noBtn.addEventListener("mouseover",()=>{
+
+noCount++;
+
+if(noCount<5){
+
+noBtn.style.top=Math.random()*80+"vh";
+
+noBtn.style.left=Math.random()*80+"vw";
+
+}else{
+
+noBtn.innerText="Okay fine... Yes ❤️";
+
+noBtn.classList.remove("no-btn");
+
+noBtn.classList.add("primary");
+
+noBtn.onclick=yesClicked;
+
+}
+
+});
+
+function createHearts(){
+
+setInterval(()=>{
+
+const heart=document.createElement("div");
+
+heart.classList.add("heart");
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),5000);
+
+},300);
+
+}
+
+function heartExplosion(){
+
+for(let i=0;i<150;i++){
+
+const heart=document.createElement("div");
+
+heart.innerHTML="💖";
+
+heart.style.position="absolute";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.top=Math.random()*100+"vh";
+
+heart.style.fontSize="25px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),2000);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
